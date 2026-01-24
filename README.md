@@ -86,7 +86,6 @@ CREDIT SCORING MODEL - LOAN DEFAULT PREDICTION
 7. Evaluating Model Performance...
 ✓ Model Accuracy: 85.00%
 ✓ Model Performance: Good
-
 ============================================================
 TESTING WITH NEW LOAN APPLICANTS
 ============================================================

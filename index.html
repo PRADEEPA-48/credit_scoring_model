@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreditFlow - AI Risk Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <div class="floating-particles"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="title">CreditFlow</h1>
+                        <p class="subtitle">AI-Powered Risk Assessment</p>
+                    </div>
+                </div>
+                <nav class="navbar">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-calculator"></i>
+                        <span>Assess</span>
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="hero-section">
+                <h2 class="hero-title">Credit Risk Assessment</h2>
+                <p class="hero-subtitle">Advanced machine learning algorithms for precise loan default prediction</p>
+            </div>
+            
+            <div class="dashboard">
+                <!-- Assessment Form Card -->
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="card-title-group">
+                            <h3 class="card-title">Applicant Assessment</h3>
+                            <p class="card-description">Enter applicant details for risk evaluation</p>
+                        </div>
+                    </div>
+                    
+                    <form id="creditForm" class="form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="age" class="form-label">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Age
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="age" name="age" class="form-input" placeholder="Enter age" min="18" max="100" required>
+                                    <div class="input-focus-ring"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="income" class="form-label">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    Annual Income
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="income" name="income" class="form-input" placeholder="Enter annual income" min="0" step="any" required>
+                                    <div class="input-focus-ring"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="employment" class="form-label">
+                                    <i class="fas fa-briefcase"></i>
+                                    Employment Years
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="employment" name="employment" class="form-input" placeholder="Years of employment" min="0" max="50" step="0.5" required>
+                                    <div class="input-focus-ring"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="debtRatio" class="form-label">
+                                    <i class="fas fa-percentage"></i>
+                                    Debt-to-Income Ratio
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="debtRatio" name="debtRatio" class="form-input" placeholder="Debt ratio %" min="0" max="100" step="0.1" required>
+                                    <div class="input-focus-ring"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="creditHistory" class="form-label">
+                                    <i class="fas fa-history"></i>
+                                    Credit History Length
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="creditHistory" name="creditHistory" class="form-input" placeholder="Years of credit history" min="0" max="50" step="0.5" required>
+                                    <div class="input-focus-ring"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loanAmount" class="form-label">
+                                    <i class="fas fa-coins"></i>
+                                    Requested Loan Amount
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="loanAmount" name="loanAmount" class="form-input" placeholder="Enter loan amount" min="1000" step="any" required>
+                                    <div class="input-focus-ring"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span class="btn-content">
+                                <i class="fas fa-search btn-icon"></i>
+                                <span class="btn-text">Analyze Risk</span>
+                            </span>
+                            <div class="btn-ripple"></div>
+                            <div class="loading-spinner" id="loadingSpinner">
+                                <div class="spinner-ring"></div>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Card -->
+                <div class="card result-card" id="resultCard" style="display: none;">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-title-group">
+                            <h3 class="card-title">Risk Assessment Results</h3>
+                            <p class="card-description">AI-powered analysis complete</p>
+                        </div>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="risk-overview">
+                            <div class="risk-status" id="riskStatus">
+                                <div class="risk-icon" id="riskIcon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="risk-info">
+                                    <span class="risk-label" id="riskLabel">LOW RISK</span>
+                                    <span class="risk-score">Score: <span id="riskScoreValue">0.15</span></span>
+                                </div>
+                            </div>
+                            
+                            <div class="confidence-meter">
+                                <div class="confidence-label">Confidence Level</div>
+                                <div class="confidence-circle">
+                                    <svg class="progress-ring" width="90" height="90">
+                                        <defs>
+                                            <linearGradient id="confidenceGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                                <stop offset="50%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <circle class="progress-ring-bg" cx="45" cy="45" r="36"></circle>
+                                        <circle class="progress-ring-fill" cx="45" cy="45" r="36" id="confidenceRing"></circle>
+                                    </svg>
+                                    <div class="confidence-value" id="confidenceValue">85%</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendation-section">
+                            <div class="recommendation-badge" id="recommendationBadge">
+                                <i class="recommendation-icon" id="recommendationIcon"></i>
+                                <span class="recommendation-text" id="recommendationText">APPROVE LOAN</span>
+                                <div class="badge-glow"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Risk Score</span>
+                                    <span class="metric-value" id="displayRiskScore">0.15</span>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Loan Amount</span>
+                                    <span class="metric-value" id="displayLoanAmount">$250,000</span>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <span class="metric-label">Income Ratio</span>
+                                    <span class="metric-value" id="displayIncomeRatio">3.3x</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
