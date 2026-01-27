@@ -32,17 +32,13 @@
                     </div>
                 </div>
                 <nav class="navbar">
-                    <a href="#" class="nav-link active">
+                    <a href="#" class="nav-link active" onclick="switchSection('dashboard'); return false;">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="#" class="nav-link">
+                    <a href="#" class="nav-link" onclick="switchSection('assess'); return false;">
                         <i class="fas fa-calculator"></i>
                         <span>Assess</span>
-                    </a>
-                    <a href="#" class="nav-link">
-                        <i class="fas fa-chart-bar"></i>
-                        <span>Analytics</span>
                     </a>
                 </nav>
             </div>
@@ -51,14 +47,157 @@
 
     <main class="main">
         <div class="container">
-            <div class="hero-section">
-                <h2 class="hero-title">Credit Risk Assessment</h2>
-                <p class="hero-subtitle">Advanced machine learning algorithms for precise loan default prediction</p>
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="section active">
+                <div class="hero-section">
+                    <h2 class="hero-title">Dashboard Overview</h2>
+                    <p class="hero-subtitle">Real-time insights and key performance metrics</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">1,247</h3>
+                                <p class="stat-label">Total Applications</p>
+                                <span class="stat-change positive">+12.5%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">892</h3>
+                                <p class="stat-label">Approved Loans</p>
+                                <span class="stat-change positive">+8.3%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">355</h3>
+                                <p class="stat-label">High Risk Cases</p>
+                                <span class="stat-change negative">-3.2%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">$2.4M</h3>
+                                <p class="stat-label">Total Loan Value</p>
+                                <span class="stat-change positive">+15.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="card activity-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="card-title-group">
+                                <h3 class="card-title">Recent Activity</h3>
+                                <p class="card-description">Latest loan assessments</p>
+                            </div>
+                            <div class="activity-refresh">
+                                <button class="refresh-btn" onclick="refreshActivity()">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="activity-list" id="activityList">
+                            <div class="activity-item">
+                                <div class="activity-icon approved">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p class="activity-title">Loan #1247 Approved</p>
+                                    <p class="activity-time">2 minutes ago</p>
+                                    <p class="activity-details">Age: 35, Income: $60K, DTI: 28%</p>
+                                </div>
+                                <div class="activity-amount">$45,000</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon rejected">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p class="activity-title">Loan #1246 Rejected</p>
+                                    <p class="activity-time">5 minutes ago</p>
+                                    <p class="activity-details">Age: 25, Income: $35K, DTI: 55%</p>
+                                </div>
+                                <div class="activity-amount">$120,000</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon approved">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p class="activity-title">Loan #1245 Approved</p>
+                                    <p class="activity-time">8 minutes ago</p>
+                                    <p class="activity-details">Age: 42, Income: $75K, DTI: 22%</p>
+                                </div>
+                                <div class="activity-amount">$75,000</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon rejected">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p class="activity-title">Loan #1244 Rejected</p>
+                                    <p class="activity-time">12 minutes ago</p>
+                                    <p class="activity-details">Age: 28, Income: $40K, DTI: 48%</p>
+                                </div>
+                                <div class="activity-amount">$85,000</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon approved">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-info">
+                                    <p class="activity-title">Loan #1243 Approved</p>
+                                    <p class="activity-time">15 minutes ago</p>
+                                    <p class="activity-details">Age: 38, Income: $65K, DTI: 25%</p>
+                                </div>
+                                <div class="activity-amount">$55,000</div>
+                            </div>
+                        </div>
+                        <div class="activity-footer">
+                            <button class="view-all-btn" onclick="showAnalyticsModal()">
+                                <i class="fas fa-chart-bar"></i>
+                                View All Analytics
+                            </button>
+                        </div>
+                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="dashboard">
-                <!-- Assessment Form Card -->
-                <div class="card form-card">
+
+            <!-- Assessment Section -->
+            <div id="assessSection" class="section">
+                <div class="hero-section">
+                    <h2 class="hero-title">Credit Risk Assessment</h2>
+                    <p class="hero-subtitle">Advanced machine learning algorithms for precise loan default prediction</p>
+                </div>
+                
+                <div class="dashboard">
+                    <!-- Assessment Form Card -->
+                    <div class="card form-card">
                     <div class="card-header">
                         <div class="card-icon">
                             <i class="fas fa-user-check"></i>
@@ -138,16 +277,25 @@
                             </div>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary" id="submitBtn">
-                            <span class="btn-content">
-                                <i class="fas fa-search btn-icon"></i>
-                                <span class="btn-text">Analyze Risk</span>
-                            </span>
-                            <div class="btn-ripple"></div>
-                            <div class="loading-spinner" id="loadingSpinner">
-                                <div class="spinner-ring"></div>
-                            </div>
-                        </button>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="button" class="btn btn-secondary" onclick="clearFormAndErrors()" style="flex: 1;">
+                                <span class="btn-content">
+                                    <i class="fas fa-eraser btn-icon"></i>
+                                    <span class="btn-text">Clear Form</span>
+                                </span>
+                            </button>
+                            
+                            <button type="submit" class="btn btn-primary" id="submitBtn" style="flex: 2;">
+                                <span class="btn-content">
+                                    <i class="fas fa-search btn-icon"></i>
+                                    <span class="btn-text">Analyze Risk</span>
+                                </span>
+                                <div class="btn-ripple"></div>
+                                <div class="loading-spinner" id="loadingSpinner">
+                                    <div class="spinner-ring"></div>
+                                </div>
+                            </button>
+                        </div>
                     </form>
                 </div>
 
@@ -236,9 +384,389 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Analytics Section -->
+            <div id="analyticsSection" class="section">
+                <div style="padding: 2rem; color: white; background: rgba(59, 130, 246, 0.1); border-radius: 16px; margin: 2rem;">
+                    <h1 style="color: white; font-size: 2rem; margin-bottom: 1rem;">📊 Analytics Dashboard</h1>
+                    <p style="color: #bfdbfe; margin-bottom: 2rem;">Complete loan assessment analytics and insights</p>
+                    
+                    <!-- Simple Stats -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                            <h3 style="color: #3b82f6; font-size: 2rem; margin-bottom: 0.5rem;">1,247</h3>
+                            <p style="color: white;">Total Assessments</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                            <h3 style="color: #0d9488; font-size: 2rem; margin-bottom: 0.5rem;">892</h3>
+                            <p style="color: white;">Approved Loans</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                            <h3 style="color: #f59e0b; font-size: 2rem; margin-bottom: 0.5rem;">355</h3>
+                            <p style="color: white;">Rejected Loans</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                            <h3 style="color: #06b6d4; font-size: 2rem; margin-bottom: 0.5rem;">$2.4M</h3>
+                            <p style="color: white;">Total Loan Value</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Assessment Data Table -->
+                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <h3 style="color: white; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-table"></i>
+                            All Assessment Data
+                        </h3>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; color: white;">
+                                <thead>
+                                    <tr style="background: rgba(255, 255, 255, 0.1);">
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Loan ID</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Status</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Age</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Income</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Employment</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">DTI</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Credit History</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Loan Amount</th>
+                                        <th style="padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">Risk Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="simpleAssessmentsTable">
+                                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                        <td style="padding: 1rem;">#1247</td>
+                                        <td style="padding: 1rem;"><span style="background: #0d9488; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">APPROVED</span></td>
+                                        <td style="padding: 1rem;">35</td>
+                                        <td style="padding: 1rem;">$60,000</td>
+                                        <td style="padding: 1rem;">5.5 years</td>
+                                        <td style="padding: 1rem;">28%</td>
+                                        <td style="padding: 1rem;">8 years</td>
+                                        <td style="padding: 1rem;">$45,000</td>
+                                        <td style="padding: 1rem;"><span style="background: #0d9488; color: white; padding: 0.25rem 0.5rem; border-radius: 8px;">0.35</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                        <td style="padding: 1rem;">#1246</td>
+                                        <td style="padding: 1rem;"><span style="background: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">REJECTED</span></td>
+                                        <td style="padding: 1rem;">25</td>
+                                        <td style="padding: 1rem;">$35,000</td>
+                                        <td style="padding: 1rem;">1.2 years</td>
+                                        <td style="padding: 1rem;">55%</td>
+                                        <td style="padding: 1rem;">2 years</td>
+                                        <td style="padding: 1rem;">$120,000</td>
+                                        <td style="padding: 1rem;"><span style="background: #f59e0b; color: white; padding: 0.25rem 0.5rem; border-radius: 8px;">0.75</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                        <td style="padding: 1rem;">#1245</td>
+                                        <td style="padding: 1rem;"><span style="background: #0d9488; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">APPROVED</span></td>
+                                        <td style="padding: 1rem;">42</td>
+                                        <td style="padding: 1rem;">$75,000</td>
+                                        <td style="padding: 1rem;">8.0 years</td>
+                                        <td style="padding: 1rem;">22%</td>
+                                        <td style="padding: 1rem;">12 years</td>
+                                        <td style="padding: 1rem;">$75,000</td>
+                                        <td style="padding: 1rem;"><span style="background: #0d9488; color: white; padding: 0.25rem 0.5rem; border-radius: 8px;">0.25</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                        <td style="padding: 1rem;">#1244</td>
+                                        <td style="padding: 1rem;"><span style="background: #f59e0b; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">REJECTED</span></td>
+                                        <td style="padding: 1rem;">28</td>
+                                        <td style="padding: 1rem;">$40,000</td>
+                                        <td style="padding: 1rem;">2.5 years</td>
+                                        <td style="padding: 1rem;">48%</td>
+                                        <td style="padding: 1rem;">3 years</td>
+                                        <td style="padding: 1rem;">$85,000</td>
+                                        <td style="padding: 1rem;"><span style="background: #f59e0b; color: white; padding: 0.25rem 0.5rem; border-radius: 8px;">0.68</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 1.5rem;">
+                        <h3 style="color: white; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-clock"></i>
+                            Recent Activity
+                        </h3>
+                        <div id="analyticsRecentActivity">
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; margin-bottom: 0.5rem;">
+                                <div style="width: 40px; height: 40px; background: #0d9488; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-check" style="color: white;"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <p style="color: white; font-weight: 600; margin: 0;">Loan #1247 Approved</p>
+                                    <p style="color: #bfdbfe; font-size: 0.9rem; margin: 0;">Age: 35, Income: $60K, DTI: 28%</p>
+                                </div>
+                                <div style="color: #06b6d4; font-weight: 700; font-size: 1.1rem;">$45,000</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; margin-bottom: 0.5rem;">
+                                <div style="width: 40px; height: 40px; background: #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-times" style="color: white;"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <p style="color: white; font-weight: 600; margin: 0;">Loan #1246 Rejected</p>
+                                    <p style="color: #bfdbfe; font-size: 0.9rem; margin: 0;">Age: 25, Income: $35K, DTI: 55%</p>
+                                </div>
+                                <div style="color: #06b6d4; font-weight: 700; font-size: 1.1rem;">$120,000</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+                                <div style="width: 40px; height: 40px; background: #0d9488; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-check" style="color: white;"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <p style="color: white; font-weight: 600; margin: 0;">Loan #1245 Approved</p>
+                                    <p style="color: #bfdbfe; font-size: 0.9rem; margin: 0;">Age: 42, Income: $75K, DTI: 22%</p>
+                                </div>
+                                <div style="color: #06b6d4; font-weight: 700; font-size: 1.1rem;">$75,000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="analytics-modal" style="display: none;">
+        <div class="modal-overlay" onclick="closeAnalyticsModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 All Assessment Analytics</h2>
+                <button class="close-btn" onclick="closeAnalyticsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Stats Overview -->
+                <div class="analytics-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon approved">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalApproved">0</h3>
+                            <p>Approved</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon rejected">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRejected">0</h3>
+                            <p>Rejected</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon total">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalAssessments">0</h3>
+                            <p>Total</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon amount">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalLoanAmount">$0</h3>
+                            <p>Total Amount</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assessment Details Table -->
+                <div class="analytics-table-container">
+                    <h3>Complete Assessment Details</h3>
+                    <div class="table-wrapper">
+                        <table class="analytics-table">
+                            <thead>
+                                <tr>
+                                    <th>Loan ID</th>
+                                    <th>Status</th>
+                                    <th>Age</th>
+                                    <th>Income</th>
+                                    <th>Employment</th>
+                                    <th>DTI Ratio</th>
+                                    <th>Credit History</th>
+                                    <th>Loan Amount</th>
+                                    <th>Risk Score</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analyticsTableBody">
+                                <tr>
+                                    <td colspan="10" style="text-align: center; padding: 2rem; color: #666;">
+                                        No assessment data available. Submit an assessment to see your data here.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        // Initialize recent activity system
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Initializing CreditFlow application...');
+            
+            // Check if Analytics section exists
+            const analyticsSection = document.getElementById('analyticsSection');
+            const dashboardSection = document.getElementById('dashboardSection');
+            const assessSection = document.getElementById('assessSection');
+            
+            console.log('📊 Analytics section found:', !!analyticsSection);
+            console.log('🏠 Dashboard section found:', !!dashboardSection);
+            console.log('📋 Assess section found:', !!assessSection);
+            
+            if (analyticsSection) {
+                console.log('📊 Analytics section HTML length:', analyticsSection.innerHTML.length);
+                console.log('📊 Analytics section classes:', analyticsSection.className);
+                console.log('📊 Analytics section style:', analyticsSection.style.cssText);
+            }
+            
+            // Initialize with dashboard
+            switchSection('dashboard');
+            
+            // Test Analytics section after 2 seconds
+            setTimeout(() => {
+                console.log('🧪 Testing Analytics section...');
+                console.log('📊 Analytics section display:', window.getComputedStyle(analyticsSection).display);
+                console.log('📊 Analytics section visibility:', window.getComputedStyle(analyticsSection).visibility);
+                console.log('📊 Analytics section opacity:', window.getComputedStyle(analyticsSection).opacity);
+            }, 2000);
+            
+            // Initialize activity displays with sample data
+            setTimeout(() => {
+                // Add some sample data if no activities exist for testing
+                if (recentActivities.length === 0) {
+                    console.log('📝 Adding sample activities for testing');
+                    // Add sample activities for testing
+                    recentActivities = [
+                        {
+                            id: 1247,
+                            status: 'approved',
+                            time: '2 minutes ago',
+                            amount: 45000,
+                            details: { age: 35, income: 60000, dti: 28, employment: 5.5, creditHistory: 8 },
+                            riskScore: 0.35
+                        },
+                        {
+                            id: 1246,
+                            status: 'rejected',
+                            time: '5 minutes ago',
+                            amount: 120000,
+                            details: { age: 25, income: 35000, dti: 55, employment: 1.2, creditHistory: 2 },
+                            riskScore: 0.75
+                        },
+                        {
+                            id: 1245,
+                            status: 'approved',
+                            time: '8 minutes ago',
+                            amount: 75000,
+                            details: { age: 42, income: 75000, dti: 22, employment: 8.0, creditHistory: 12 },
+                            riskScore: 0.25
+                        },
+                        {
+                            id: 1244,
+                            status: 'rejected',
+                            time: '12 minutes ago',
+                            amount: 85000,
+                            details: { age: 28, income: 40000, dti: 48, employment: 2.5, creditHistory: 3 },
+                            riskScore: 0.68
+                        }
+                    ];
+                }
+                
+                console.log('🔄 Updating activity displays...');
+                updateActivityDisplay();
+                updateAnalyticsTable();
+                updateActivityStats();
+                
+                console.log('✅ Application initialized successfully');
+            }, 500);
+            
+            // Test Analytics navigation after initialization
+            setTimeout(() => {
+                console.log('🧪 Testing Analytics section navigation...');
+                const viewAllBtn = document.querySelector('.view-all-btn');
+                if (viewAllBtn) {
+                    console.log('✅ View All Analytics button found');
+                    // Add additional click handler for testing
+                    viewAllBtn.addEventListener('click', function(e) {
+                        console.log('🎯 View All Analytics button clicked!');
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        // Force show analytics
+                        console.log('🔧 Force showing analytics section...');
+                        document.querySelectorAll('.section').forEach(section => {
+                            section.style.display = 'none';
+                            section.classList.remove('active');
+                        });
+                        
+                        analyticsSection.style.display = 'block';
+                        analyticsSection.classList.add('active');
+                        analyticsSection.style.visibility = 'visible';
+                        analyticsSection.style.opacity = '1';
+                        
+                        // Update table
+                        setTimeout(() => {
+                            updateAllAssessmentsTable();
+                        }, 100);
+                        
+                        console.log('✅ Analytics section should now be visible');
+                    });
+                } else {
+                    console.error('❌ View All Analytics button not found');
+                }
+                
+                const analyticsNavLink = document.querySelector('.nav-link[onclick*="analytics"]');
+                if (analyticsNavLink) {
+                    console.log('✅ Analytics nav link found');
+                    analyticsNavLink.addEventListener('click', function(e) {
+                        console.log('🎯 Analytics nav link clicked!');
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        // Remove active from all nav links
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        
+                        // Add active to analytics link
+                        this.classList.add('active');
+                        
+                        // Force show analytics
+                        console.log('🔧 Force showing analytics section...');
+                        document.querySelectorAll('.section').forEach(section => {
+                            section.style.display = 'none';
+                            section.classList.remove('active');
+                        });
+                        
+                        analyticsSection.style.display = 'block';
+                        analyticsSection.classList.add('active');
+                        analyticsSection.style.visibility = 'visible';
+                        analyticsSection.style.opacity = '1';
+                        
+                        // Update table
+                        setTimeout(() => {
+                            updateAllAssessmentsTable();
+                        }, 100);
+                        
+                        console.log('✅ Analytics section should now be visible');
+                    });
+                } else {
+                    console.error('❌ Analytics nav link not found');
+                }
+            }, 1000);
+        });
+    </script>
 </body>
 </html>
